@@ -5,19 +5,19 @@ self-checked before printing, so running this file is the proof
 that the entry text and the code agree.
 """
 
-SETUP = "I wasn't late"
-PUNCHLINE = "my dreams had a layover"
+BEATS = ("I wasn't late", "my dreams had a layover")
 
 
 def excuse() -> str:
-    return f"{SETUP}; {PUNCHLINE}."
+    setup, punchline = BEATS
+    return f"{setup}; {punchline}."
 
 
 def main() -> None:
     line = excuse()
     # One-line entry rules: single line, fits the limit, ends clean.
     assert "\n" not in line
-    assert len(line) <= 140, len(line)
+    assert 1 <= len(line) <= 140, len(line)
     assert line.endswith(".")
     print(line)
 
